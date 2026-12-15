@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { Navigation } from "@/components/react/Navigation";
+import { PageLoader } from "@/components/react/PageLoader";
 import { HeroShowcase } from "@/components/react/HeroShowcase";
 import { SelectedWorksGrid } from "@/components/react/SelectedWorksGrid";
 import { ExpertiseInteractive } from "@/components/react/ExpertiseInteractive";
@@ -136,6 +137,24 @@ describe("Portfolio React Islands", () => {
 
     expect(scrollToSpy).toHaveBeenCalledWith(
       expect.objectContaining({ top: 0 })
+    );
+  });
+
+  it("renders editorial PageLoader curtain and clears cleanly after completion", async () => {
+    render(<PageLoader variant="curtain" />);
+
+    expect(
+      screen.getByRole("status", { name: "Loading portfolio" })
+    ).toBeInTheDocument();
+    expect(screen.getByText("Preparing editorial index")).toBeInTheDocument();
+
+    await waitFor(
+      () => {
+        expect(
+          screen.queryByRole("status", { name: "Loading portfolio" })
+        ).not.toBeInTheDocument();
+      },
+      { timeout: 3000 }
     );
   });
 });

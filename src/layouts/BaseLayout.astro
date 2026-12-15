@@ -12,6 +12,7 @@ import "@fontsource/ibm-plex-mono/500.css";
 import "../styles/global.css";
 import { portfolioData } from "@/data/portfolio";
 import { Navigation } from "@/components/react/Navigation";
+import { PageLoader } from "@/components/react/PageLoader";
 import Footer from "@/components/astro/Footer.astro";
 
 interface Props {
@@ -21,6 +22,7 @@ interface Props {
   ogImage?: string;
   ogImageAlt?: string;
   ogType?: "website" | "article";
+  loaderVariant?: "curtain" | "bar";
 }
 
 const { site, profile } = portfolioData;
@@ -31,6 +33,7 @@ const {
   ogImage = site.ogImage,
   ogImageAlt = `${profile.name} — Editorial Portfolio`,
   ogType = "website",
+  loaderVariant = "bar",
 } = Astro.props;
 
 const canonicalUrl = new URL(canonicalPath, site.siteUrl).toString();
@@ -74,6 +77,8 @@ const ogImageUrl = new URL(ogImage, site.siteUrl).toString();
     >
       Skip to main content
     </a>
+
+    <PageLoader client:load variant={loaderVariant} />
 
     <Navigation client:load />
 
