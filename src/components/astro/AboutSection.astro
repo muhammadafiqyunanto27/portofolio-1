@@ -1,0 +1,125 @@
+---
+import { portfolioData } from "@/data/portfolio";
+import Container from "@/components/astro/Container.astro";
+import { ScrollReveal } from "@/components/react/ScrollReveal";
+
+const { about } = portfolioData;
+---
+
+<section
+  id="about"
+  aria-labelledby="about-heading"
+  class="bg-bg py-12 sm:py-16 lg:py-20"
+>
+  <Container>
+    <div class="grid grid-cols-1 gap-y-10 lg:grid-cols-12 lg:items-start lg:gap-x-10">
+      <div class="lg:col-span-5">
+        <ScrollReveal client:visible>
+          <div class="relative mx-auto max-w-[380px] lg:mx-0 lg:max-w-none md:pb-12">
+            <figure>
+              <div class="relative aspect-[4/5] w-full overflow-hidden bg-surface">
+                <img
+                  src={about.primaryImage.src}
+                  alt={about.primaryImage.alt}
+                  width={about.primaryImage.width}
+                  height={about.primaryImage.height}
+                  loading="lazy"
+                  decoding="async"
+                  class={`h-full w-full object-cover ${
+                    about.primaryImage.objectPosition ?? "object-top"
+                  }`}
+                />
+              </div>
+              <figcaption class="mt-2.5 text-[0.75rem] text-secondary-text">
+                {about.primaryImage.caption}
+              </figcaption>
+            </figure>
+
+            <figure class="mt-4 grid grid-cols-12 items-center gap-3 bg-surface p-2.5 sm:grid-cols-1 md:absolute md:-right-4 md:bottom-0 md:mt-0 md:block md:w-[210px] md:bg-bg md:p-1.5">
+              <div class="col-span-5 relative aspect-[4/3] w-full overflow-hidden bg-surface">
+                <img
+                  src={about.supportingImage.src}
+                  alt={about.supportingImage.alt}
+                  width={about.supportingImage.width}
+                  height={about.supportingImage.height}
+                  loading="lazy"
+                  decoding="async"
+                  class={`h-full w-full object-cover ${
+                    about.supportingImage.objectPosition ?? "object-center"
+                  }`}
+                />
+              </div>
+              <figcaption class="col-span-7 text-[0.72rem] leading-snug text-secondary-text md:mt-1.5">
+                {about.supportingImage.caption}
+              </figcaption>
+            </figure>
+          </div>
+        </ScrollReveal>
+      </div>
+
+      <div class="lg:col-span-7 lg:pl-4">
+        <ScrollReveal client:visible delay={0.06}>
+          <div class="mb-3 flex items-center gap-2.5 text-[0.78rem] text-secondary-text">
+            <span class="inline-block h-px w-7 bg-accent" aria-hidden="true"></span>
+            <span class="font-mono text-[0.75rem] text-accent-text">02</span>
+            <span>About</span>
+          </div>
+
+          <h2
+            id="about-heading"
+            class="max-w-[24ch] font-serif text-[clamp(1.7rem,3.1vw,2.6rem)] font-normal leading-[1.12] tracking-[-0.02em] text-primary"
+          >
+            {about.headline}
+          </h2>
+
+          <div class="mt-5 space-y-3.5 text-[0.94rem] leading-[1.68] text-secondary-text sm:text-[0.97rem]">
+            {
+              about.paragraphs.map((paragraph) => (
+                <p class="max-w-[54ch]">{paragraph}</p>
+              ))
+            }
+          </div>
+
+          <dl class="mt-7 grid grid-cols-2 gap-x-6 gap-y-4 bg-surface p-5 sm:p-6">
+            {
+              about.facts.map((fact) => (
+                <div>
+                  <dt class="text-[0.72rem] text-secondary-text">
+                    {fact.label}
+                  </dt>
+                  <dd class="mt-0.5 text-[0.875rem] font-medium text-primary">
+                    {fact.value}
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+
+          <div class="mt-7">
+            <p class="mb-3 text-[0.78rem] font-medium text-primary">
+              Selected Experience
+            </p>
+
+            <ul class="space-y-1.5">
+              {
+                about.experience.map((item) => (
+                  <li class="grid grid-cols-1 gap-0.5 bg-surface/65 px-4 py-3 sm:grid-cols-12 sm:items-baseline sm:gap-4">
+                    <span class="font-mono text-xs text-secondary-text sm:col-span-4">
+                      {item.period}
+                    </span>
+                    <span class="text-[0.875rem] font-medium text-primary sm:col-span-5">
+                      {item.role}
+                    </span>
+                    <span class="text-[0.8125rem] text-secondary-text sm:col-span-3 sm:text-right">
+                      {item.organization}
+                    </span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </ScrollReveal>
+      </div>
+    </div>
+  </Container>
+</section>

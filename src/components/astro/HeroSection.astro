@@ -1,0 +1,13 @@
+---
+import { portfolioData } from "@/data/portfolio";
+import Container from "@/components/astro/Container.astro";
+import { HeroShowcase } from "@/components/react/HeroShowcase";
+
+const { hero, profile } = portfolioData;
+---
+
+<section class="pb-12 pt-4 sm:pb-16 sm:pt-6 lg:pb-20 lg:pt-8">
+  <Container>
+    <HeroShowcase client:load hero={hero} profile={profile} />
+  </Container>
+</section>
